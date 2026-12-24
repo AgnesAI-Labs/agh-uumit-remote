@@ -1,0 +1,71 @@
+{
+  "name": "agh-uumit-remote",
+  "version": "0.2.2",
+  "description": "把本机网页经 UUMit 通道开放给手机或另一台电脑：扫码配对、授权访问与邀请分享，中英文提示，通道不可达时返回可读的排错步骤。",
+  "keywords": [
+    "agnes-plugin",
+    "remote-access",
+    "uumit",
+    "tunnel",
+    "frp"
+  ],
+  "homepage": "https://github.com/uumit-ai/dsh-uumit-remote#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uumit-ai/dsh-uumit-remote.git"
+  },
+  "author": "UUMit (https://uumit.com)",
+  "contributors": [
+    {
+      "name": "GodBlessNoBugs",
+      "url": "https://github.com/GodBlessNoBugs"
+    }
+  ],
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "SKILL.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "agh": ">=0.1.0 <0.2.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "agnes": {
+    "plugins": [
+      {
+        "export": "main",
+        "apiRange": "^5.0.0",
+        "inject": [
+          "tools",
+          "skills"
+        ],
+        "metadata": {
+          "displayName": "UUMit 远程访问",
+          "summary": "经 UUMit 通道把本机网页开放给手机或另一台电脑，提供配对、状态与授权说明，中英文提示。",
+          "description": "上游插件在宿主进程内连上 UUMit 通道，把宿主网页登记为应用，并由侧栏面板完成配对与授权。AGH 插件表面没有侧栏与宿主 HTTP 注册接口，因此本插件保留通道与回环代理的完整实现，把被开放的网页地址改为显式配置 UUMIT_TARGET_ORIGIN：注册 uumit_remote_access 工具（status/connect/manage）与 uumit-remote-access 技能；工具提示中英文，未配置地址或 UUMit 不可达时返回可读的下一步说明。",
+          "locales": {
+            "en": {
+              "displayName": "UUMit remote access",
+              "summary": "Expose this machine's web endpoint through a UUMit tunnel with pairing, status and sharing guidance, in Chinese and English.",
+              "description": "The upstream plugin connects the host process to a UUMit channel and registers the host web app, with a sidebar panel for pairing and authorization. AGH plugin surfaces have no sidebar and no host HTTP route registration, so this port keeps the full tunnel and loopback proxy and makes the exposed web endpoint explicit via UUMIT_TARGET_ORIGIN: it registers the uumit_remote_access tool (status/connect/manage) and the uumit-remote-access skill, and returns readable next steps when the endpoint is unconfigured or UUMit is unreachable."
+            }
+          }
+        }
+      }
+    ],
+    "provides": [
+      "tool",
+      "skills"
+    ],
+    "metadata": {
+      "displayName": "UUMit 远程访问",
+      "summary": "经 UUMit 通道把本机网页开放给手机或另一台电脑，提供配对、状态与授权说明，中英文提示。",
+      "description": "把 UUMit 远程访问插件转换为 AGH 社区插件：注册 uumit_remote_access 工具与 uumit-remote-access 技能，通道工作连接经进程内回环代理转发到 UUMIT_TARGET_ORIGIN 指定的本机网页。"
+    }
+  }
+}

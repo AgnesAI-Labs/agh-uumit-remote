@@ -1,8 +1,10 @@
 {
   "managedBy": "agh-plugin-factory",
-  "phase": "initializing",
   "packageName": "agh-uumit-remote",
+  "version": "0.2.2",
   "canonicalId": "npm:dsh-uumit-remote@0.2.2",
+  "originRepo": "uumit-ai/dsh-uumit-remote",
   "sourceDigest": "sha256:fa429b4d98f23e109124e9d14f608cc2c4b9e57cd6d88a069aab552b59a64fc8",
-  "candidateDigest": "sha256:5729370ce31259464e69143a8fcd3e04c97b6181cad2a62d83c7447f9774d753"
+  "candidateDigest": "sha256:5729370ce31259464e69143a8fcd3e04c97b6181cad2a62d83c7447f9774d753",
+  "updatedAt": "2026-12-24T02:43:08.169Z"
 }
